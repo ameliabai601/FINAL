@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcana</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       屏幕1：首页 Landing
+       ══════════════════════════════ -->
+  <div class="screen active" id="s-landing">
+    <h1>Are you ready to know?</h1>
+
+    <!-- 点击后切换到选牌屏幕，同时生成牌的网格 -->
+    <button class="btn" onclick="show('s-pick'); buildGrid()">Start</button>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       屏幕2：选牌页 Pick
+       ══════════════════════════════ -->
+  <div class="screen" id="s-pick">
+    <p class="hint">Choose a card</p>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="pick-actions">
+
+      <button class="btn" onclick="startCamera()">✦ Blink to Draw</button>
+
+      <button class="btn dim" onclick="show('s-landing')">← Back</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       屏幕3：摄像头页面 Camera
+       ══════════════════════════════ -->
+  <div class="screen" id="s-camera">
+    <p class="hint" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.4em;color:rgba(255,255,255,0.35);text-transform:uppercase;">
+      Blink to draw your card
+    </p>
+
+    <!-- 摄像头画面容器 -->
+    <div class="cam-wrap">
+      <video id="cam-video" autoplay muted playsinline></video>
+      <div class="cam-status" id="cam-status">Starting camera…</div>
+    </div>
+    <button class="btn dim" onclick="stopCamera(); show('s-pick')">← Draw manually instead</button>
+  </div>
+
+  <!-- ══════════════════════════════
+       屏幕4：结果页 Result
+       ══════════════════════════════ -->
+  <div class="screen" id="s-result">
+    <div class="flip-wrap">
+      <div class="flip-inner" id="flip-inner">
+        <div class="flip-face back">✦</div>
+        <div class="flip-face front" id="card-front"></div>
+      </div>
+    </div>
+    <div class="result-info">
+      <p class="result-roman" id="r-roman"></p> 
+      <p class="result-name" id="r-name"></p>
+      <p class="result-line" id="r-line"></p>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="result-btns">
+      <button class="btn" onclick="drawAgain()">Draw Again</button>
+      <button class="btn dim" onclick="show('s-landing')">Home</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       屏幕5：拒绝页 Reject
+       ══════════════════════════════ -->
+  <div class="screen" id="s-reject">
+    <p id="reject-msg" style="
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      max-width: 400px;
+      line-height: 1.8;
+    "></p>
+    <button class="btn" onclick="drawAgain()">Try Again</button>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       引入外部脚本
+       ══════════════════════════════ -->
+  <!-- MediaPipe：Google 的人脸检测库，用于眨眼识别 -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+
+  <script src="tarot.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

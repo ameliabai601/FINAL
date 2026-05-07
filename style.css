@@ -1,0 +1,289 @@
+/* 引入 Google Fonts*/
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap');
+
+/* 重置所有元素的边距*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 页面基础样式 */
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'EB Garamond', serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── 屏幕切换机制 ── */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── 通用按钮样式 ──*/
+.btn {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* :active */
+.btn:active {
+  background: #fff;
+  color: #000;
+}
+
+/* 次要按钮 */
+.btn.dim {
+  border-color: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.4);
+}
+.btn.dim:active {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+/* ── 屏幕1：首页 ── */
+#s-landing h1 {
+  font-family: 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: 2.6rem;
+  text-align: center;
+}
+
+/* ── 屏幕2：选牌页 ── */
+#s-pick .hint {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+}
+
+/* 22张牌的网格容器 */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  max-width: 860px;
+}
+
+/* 每张牌背面的样式 */
+.card-btn {
+  width: 56px;
+  height: 98px;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.1);
+  font-size: 0.9rem;
+  font-family: 'EB Garamond', serif;
+}
+
+/* 鼠标 */
+.card-btn:hover {
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* 点击变色 */
+.card-btn:active {
+  background: #1a1a1a;
+  border-color: #fff;
+}
+
+/* 选牌页底部按钮行 */
+.pick-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── 屏幕3：摄像头页面 ── */
+#s-camera {
+  gap: 1.5rem;
+}
+
+/* 摄像头 */
+.cam-wrap {
+  position: relative;
+  width: min(90vw, 480px);
+  aspect-ratio: 4/3;
+  border: 1px solid #222;
+  overflow: hidden;
+}
+
+/* 视频画面 */
+#cam-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1);
+}
+
+.cam-status {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+}
+
+/* ── 屏幕4：结果页 ── */
+#s-result {
+  text-align: center;
+}
+
+/* 牌的图片容器 */
+.flip-wrap {
+  width: 150px;
+  height: 262px;
+  perspective: 900px;
+}
+
+/* 翻转的内层，包含正反两面 */
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* 正反两面的公共样式-让每个面翻到背后时自动消失 */
+.flip-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+}
+
+/* 牌背面 */
+.flip-face.back {
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.08);
+  font-size: 2rem;
+}
+
+/* 牌正面 */
+.flip-face.front {
+  transform: rotateY(180deg);
+  background: #111;
+}
+
+/* 牌图片铺满正面容器 */
+.flip-face.front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 图片加载失败时显示的备用文字区域 */
+.flip-face.front .no-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+}
+.flip-face.front .no-img span:first-child {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.3);
+}
+.flip-face.front .no-img span:last-child {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+}
+
+/* 结果页罗马数字 */
+.result-roman {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 0.4rem;
+}
+
+/* 牌名 */
+.result-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 0.9rem;
+}
+
+/* 日常生活版解释 */
+.result-line {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.55);
+  max-width: 420px;
+  line-height: 1.7;
+}
+
+/* 结果页两个按钮并排 */
+.result-btns {
+  display: flex;
+  gap: 1rem;
+}
+
+
+  .flip-wrap { width: 120px; height: 210px; }
+}
